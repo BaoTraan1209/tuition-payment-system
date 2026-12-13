@@ -2,7 +2,7 @@
 
 ---
 | MSSV | Họ tên |
-|---|---|---|
+|---|---|
 | 524H0036 | `Lê Ngọc Bảo Trân` |
 | 524H0113 | `Phan Thụy Mỹ Ngọc` |
 | 524H0076 | `Hoàng Thái An` |
