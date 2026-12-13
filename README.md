@@ -1,6 +1,13 @@
 # iBanking — Hệ thống thanh toán học phí
 
 ---
+| MSSV | Họ tên |
+|---|---|---|
+| 524H0036 | `Lê Ngọc Bảo Trân` |
+| 524H0113 | `Phan Thụy Mỹ Ngọc` |
+| 524H0076 | `Hoàng Thái An` |
+
+
 
 ## Mục lục
 
@@ -90,7 +97,7 @@ cd .\tuition-payment-system-2026\tuition-payment-microservices
 ```
 
 > [!IMPORTANT]
-> Luôn chạy lệnh `docker compose` từ thư mục `tuition-payment-microservices\`, nơi chứa file `docker-compose.yml`. Không chạy từ thư mục cha.
+> Luôn chạy lệnh `docker compose` từ thư mục `tuition-payment-system\`, nơi chứa file `docker-compose.yml`. Không chạy từ thư mục cha.
 
 ### Bước 2 — Tạo file `.env`
 
