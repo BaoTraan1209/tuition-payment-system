@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iBanking - Mã OTP thanh toán học phí</title>
+</head>
+<!--
+    Giao diện đồng bộ với FE iBanking (màu đỏ #a8302f, thẻ bo góc).
+    LƯU Ý: BE điền dữ liệu bằng template.format(...)
+    -> KHÔNG dùng thẻ <style> và KHÔNG thêm dấu ngoặc nhọn nào khác
+       ngoài các biến: otp, expire_minutes
+-->
+<body style="margin:0;padding:0;background-color:#f8f5f5;font-family:Arial,Helvetica,sans-serif;color:#292323;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f8f5f5;padding:32px 12px;">
+        <tr>
+            <td align="center">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #eadada;border-radius:20px;overflow:hidden;">
+
+                    <!-- HEADER -->
+                    <tr>
+                        <td style="background:#a8302f;background-image:linear-gradient(135deg,#a8302f,#c94a47);padding:26px 32px;">
+                            <table role="presentation" cellpadding="0" cellspacing="0">
+                                <tr>
+                                    <td style="width:44px;height:44px;background:#ffffff;border-radius:13px;text-align:center;vertical-align:middle;font-size:22px;color:#a8302f;font-weight:bold;">
+                                        iB
+                                    </td>
+                                    <td style="padding-left:12px;">
+                                        <div style="color:#ffffff;font-size:20px;font-weight:bold;">iBanking</div>
+                                        <div style="color:#ffe6e4;font-size:12px;margin-top:2px;">Thanh toán học phí TDTU</div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- BODY -->
+                    <tr>
+                        <td style="padding:32px;">
+                            <p style="margin:26px 0 8px;font-size:15px;">Xin chào,</p>
+
+                            <p style="margin:0;font-size:14px;line-height:1.6;color:#6e5f5f;">
+                                Vui lòng nhập mã OTP dưới đây để xác nhận giao dịch thanh toán học phí trên iBanking.
+                            </p>
+
+                            <!-- OTP -->
+                            <div style="margin:28px 0;padding:24px 16px;background:#fff7f6;border:1px dashed #e5bdbb;border-radius:16px;text-align:center;">
+                                <div style="font-size:11px;font-weight:bold;letter-spacing:1px;color:#8a7777;">
+                                    MÃ XÁC THỰC OTP
+                                </div>
+
+                                <div style="margin:14px 0;font-size:38px;font-weight:bold;letter-spacing:10px;color:#a8302f;">
+                                    {otp}
+                                </div>
+
+                                <div style="display:inline-block;padding:6px 14px;background:#ffebea;border-radius:20px;color:#ba3633;font-size:12px;font-weight:bold;">
+                                    Mã hết hạn sau {expire_minutes} phút
+                                </div>
+                            </div>
+
+                            <p style="margin:0 0 8px;font-size:14px;font-weight:bold;color:#292323;">
+                                Để bảo vệ tài khoản của bạn:
+                            </p>
+
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:13px;color:#6e5f5f;line-height:1.6;">
+                                <tr>
+                                    <td style="padding:4px 0;">&#8226;&nbsp; Không chia sẻ mã OTP cho bất kỳ ai, kể cả nhân viên iBanking.</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:4px 0;">&#8226;&nbsp; Mỗi mã OTP chỉ sử dụng được một lần.</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:4px 0;">&#8226;&nbsp; Nếu bạn không thực hiện giao dịch này, vui lòng bỏ qua email.</td>
+                                </tr>
+                            </table>
+
+                            <div style="border-top:1px solid #f1e5e4;margin:28px 0 0;padding-top:18px;font-size:12px;color:#9b8a8a;">
+                                Đây là email tự động, vui lòng không trả lời email này.
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- FOOTER -->
+                    <tr>
+                        <td style="background:#fff5f4;border-top:1px solid #f0dddd;padding:18px 32px;text-align:center;">
+                            <div style="font-size:13px;font-weight:bold;color:#a8302f;">iBanking · Tuition Payment System</div>
+                            <div style="margin-top:4px;font-size:12px;color:#9b8a8a;">Nhanh chóng - An toàn - Tiện lợi</div>
+                        </td>
+                    </tr>
+
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iBanking - Thanh toán học phí thành công</title>
+</head>
+<!--
+    Giao diện đồng bộ với trang "Kết quả thanh toán" trên FE iBanking.
+    LƯU Ý: BE điền dữ liệu bằng template.format(...)
+    -> KHÔNG dùng thẻ <style> và KHÔNG thêm dấu ngoặc nhọn nào khác
+       ngoài các biến: fullname, payment_id, order_id, tuition_fee_id,
+       amount, transaction_no, paid_at
+-->
+<body style="margin:0;padding:0;background-color:#f8f5f5;font-family:Arial,Helvetica,sans-serif;color:#292323;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f8f5f5;padding:32px 12px;">
+        <tr>
+            <td align="center">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #eadada;border-radius:20px;overflow:hidden;">
+
+                    <!-- HEADER -->
+                    <tr>
+                        <td style="background:#a8302f;background-image:linear-gradient(135deg,#a8302f,#c94a47);padding:26px 32px;">
+                            <table role="presentation" cellpadding="0" cellspacing="0">
+                                <tr>
+                                    <td style="width:44px;height:44px;background:#ffffff;border-radius:13px;text-align:center;vertical-align:middle;font-size:22px;color:#a8302f;font-weight:bold;">
+                                        iB
+                                    </td>
+                                    <td style="padding-left:12px;">
+                                        <div style="color:#ffffff;font-size:20px;font-weight:bold;">iBanking</div>
+                                        <div style="color:#ffe6e4;font-size:12px;margin-top:2px;">Thanh toán học phí TDTU</div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- KẾT QUẢ -->
+                    <tr>
+                        <td style="padding:32px 32px 8px;text-align:center;">
+                            <div style="width:62px;height:62px;line-height:62px;margin:0 auto 16px;background:#0f6b52;border-radius:50%;color:#ffffff;font-size:32px;font-weight:bold;box-shadow:0 0 0 8px #e5f4ee;">
+                                &#10003;
+                            </div>
+                            <div style="font-size:22px;font-weight:bold;color:#292323;">
+                                Thanh toán học phí thành công!
+                            </div>
+                            <p style="margin:8px 0 0;font-size:13px;color:#7e7070;">
+                                Xin chào <b style="color:#292323;">{fullname}</b>, giao dịch của bạn đã được ghi nhận vào hệ thống.
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- SỐ TIỀN -->
+                    <tr>
+                        <td style="padding:20px 32px 0;">
+                            <div style="background:#fff7f6;border:1px solid #f0d8d6;border-radius:16px;padding:18px 20px;text-align:center;">
+                                <div style="font-size:12px;font-weight:bold;color:#6e5f5f;">Số tiền đã thanh toán</div>
+                                <div style="margin-top:6px;font-size:28px;font-weight:bold;color:#a8302f;">{amount}</div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- BIÊN LAI -->
+                    <tr>
+                        <td style="padding:24px 32px 8px;">
+                            <div style="font-size:11px;font-weight:bold;letter-spacing:0.6px;color:#8a7777;margin-bottom:6px;">
+                                CHI TIẾT BIÊN LAI
+                            </div>
+
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:13px;">
+                                <tr>
+                                    <td style="padding:11px 0;border-bottom:1px solid #f1e5e4;color:#7e7070;">Mã thanh toán</td>
+                                    <td style="padding:11px 0;border-bottom:1px solid #f1e5e4;text-align:right;font-weight:bold;">#{payment_id}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:11px 0;border-bottom:1px solid #f1e5e4;color:#7e7070;">Mã đơn hàng</td>
+                                    <td style="padding:11px 0;border-bottom:1px solid #f1e5e4;text-align:right;font-weight:bold;word-break:break-all;">{order_id}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:11px 0;border-bottom:1px solid #f1e5e4;color:#7e7070;">Mã giao dịch</td>
+                                    <td style="padding:11px 0;border-bottom:1px solid #f1e5e4;text-align:right;font-weight:bold;">{transaction_no}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:11px 0;border-bottom:1px solid #f1e5e4;color:#7e7070;">Mã khoản học phí</td>
+                                    <td style="padding:11px 0;border-bottom:1px solid #f1e5e4;text-align:right;font-weight:bold;">#{tuition_fee_id}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:11px 0;border-bottom:1px solid #f1e5e4;color:#7e7070;">Thời gian</td>
+                                    <td style="padding:11px 0;border-bottom:1px solid #f1e5e4;text-align:right;font-weight:bold;">{paid_at}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:11px 0;color:#7e7070;">Trạng thái</td>
+                                    <td style="padding:11px 0;text-align:right;">
+                                        <span style="display:inline-block;padding:5px 12px;background:#e5f8ee;border-radius:20px;color:#208254;font-size:11px;font-weight:bold;">
+                                            Đã thanh toán
+                                        </span>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <div style="border-top:1px solid #f1e5e4;margin:22px 0 0;padding-top:18px;font-size:12px;color:#9b8a8a;line-height:1.6;">
+                                Vui lòng lưu email này làm biên lai. Nếu có thắc mắc về giao dịch, hãy liên hệ phòng Tài chính kèm mã đơn hàng.
+                                <br>Đây là email tự động, vui lòng không trả lời email này.
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- FOOTER -->
+                    <tr>
+                        <td style="background:#fff5f4;border-top:1px solid #f0dddd;padding:18px 32px;text-align:center;">
+                            <div style="font-size:13px;font-weight:bold;color:#a8302f;">iBanking · Tuition Payment System</div>
+                            <div style="margin-top:4px;font-size:12px;color:#9b8a8a;">Nhanh chóng - An toàn - Tiện lợi</div>
+                        </td>
+                    </tr>
+
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

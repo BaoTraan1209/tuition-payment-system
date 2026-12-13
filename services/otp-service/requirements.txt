@@ -1,0 +1,6 @@
+fastapi==0.143.0
+httpx
+python-dotenv==1.2.4
+python-jose[cryptography]
+redis
+uvicorn==0.54.0

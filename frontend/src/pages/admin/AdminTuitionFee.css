@@ -1,0 +1,265 @@
+/* Style dùng chung cho trang Admin tạo học phí + trang Học phí sinh viên */
+.pf {
+    --pf-primary: #a8302f;
+    --pf-primary-hover: #c94a47;
+    --pf-light: #fff0ef;
+    --pf-bg: #f8f5f5;
+    --pf-border: #eadada;
+    --pf-text: #292323;
+    --pf-soft: #7e7070;
+    --pf-ok: #1f7a4d;
+    --pf-ok-bg: #e7f6ee;
+    --pf-warn: #9a6400;
+    --pf-warn-bg: #fff5e0;
+
+    min-height: 100vh;
+    background: var(--pf-bg);
+    color: var(--pf-text);
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.pf *, .pf *::before, .pf *::after { box-sizing: border-box; }
+
+.pf-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 24px;
+    background: #fff;
+    border-bottom: 1px solid var(--pf-border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.pf-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--pf-primary); font-size: 18px; }
+.pf-brand img { width: 32px; height: 32px; object-fit: contain; }
+.pf-tag { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--pf-light); color: var(--pf-primary); }
+.pf-topbar-right { display: flex; align-items: center; gap: 10px; color: var(--pf-soft); }
+
+.pf-main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; display: grid; gap: 20px; }
+.pf-grid { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 900px) { .pf-grid { grid-template-columns: 1fr; } }
+
+.pf-card { background: #fff; border: 1px solid var(--pf-border); border-radius: 14px; padding: 20px; }
+.pf-card h2 { margin: 0 0 4px; font-size: 18px; }
+.pf-card .pf-sub { margin: 0 0 16px; color: var(--pf-soft); font-size: 13px; }
+.pf-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.pf-card-head h2 { margin: 0; }
+
+.pf-field { display: grid; gap: 6px; margin-bottom: 14px; }
+.pf-field label { font-size: 13px; font-weight: 600; }
+.pf-field input, .pf-field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--pf-border);
+    border-radius: 10px;
+    font: inherit;
+    color: inherit;
+    background: #fff;
+}
+.pf-field input:focus, .pf-field textarea:focus { outline: 2px solid var(--pf-light); border-color: var(--pf-primary); }
+.pf-field textarea { resize: vertical; min-height: 70px; }
+.pf-hint { font-size: 12px; color: var(--pf-soft); }
+.pf-field-error { font-size: 12px; color: var(--pf-primary); }
+
+.pf-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 16px; border-radius: 10px; border: 1px solid transparent;
+    font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.pf-btn:disabled { opacity: .55; cursor: not-allowed; }
+.pf-btn-primary { background: var(--pf-primary); color: #fff; }
+.pf-btn-primary:hover:not(:disabled) { background: var(--pf-primary-hover); }
+.pf-btn-ghost { background: #fff; color: var(--pf-text); border-color: var(--pf-border); }
+.pf-btn-ghost:hover:not(:disabled) { background: var(--pf-light); }
+.pf-btn-sm { padding: 6px 10px; font-size: 13px; }
+.pf-btn-block { width: 100%; }
+
+.pf-alert { padding: 10px 12px; border-radius: 10px; font-size: 14px; margin-bottom: 14px; }
+.pf-alert-error { background: var(--pf-light); color: var(--pf-primary); border: 1px solid #f3c9c7; }
+.pf-alert-ok { background: var(--pf-ok-bg); color: var(--pf-ok); border: 1px solid #bfe5d0; }
+.pf-alert-info { background: var(--pf-warn-bg); color: var(--pf-warn); border: 1px solid #f0dcae; }
+.pf-alert a { color: inherit; font-weight: 700; }
+
+.pf-table-wrap { overflow-x: auto; }
+.pf-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.pf-table th, .pf-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--pf-border); vertical-align: middle; }
+.pf-table th { font-size: 12px; text-transform: uppercase; letter-spacing: .03em; color: var(--pf-soft); font-weight: 600; }
+.pf-table td.pf-num, .pf-table th.pf-num { text-align: right; white-space: nowrap; }
+.pf-mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; word-break: break-all; }
+.pf-muted { color: var(--pf-soft); }
+.pf-empty { padding: 24px; text-align: center; color: var(--pf-soft); }
+
+.pf-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.pf-badge-PAID, .pf-badge-SUCCESS { background: var(--pf-ok-bg); color: var(--pf-ok); }
+.pf-badge-UNPAID, .pf-badge-PENDING { background: var(--pf-warn-bg); color: var(--pf-warn); }
+.pf-badge-OVERDUE, .pf-badge-FAILED { background: var(--pf-light); color: var(--pf-primary); }
+
+.pf-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 700px) { .pf-summary { grid-template-columns: 1fr; } }
+.pf-stat { background: #fff; border: 1px solid var(--pf-border); border-radius: 14px; padding: 16px; }
+.pf-stat span { display: block; font-size: 12px; color: var(--pf-soft); }
+.pf-stat strong { font-size: 20px; }
+
+/* ============================================================
+   RIÊNG BẢNG "ĐÃ TẠO GẦN ĐÂY" - KHÔNG ẢNH HƯỞNG BẢNG SINH VIÊN
+   Yêu cầu JSX: <section className="pf-card pf-recent-card">
+   ============================================================ */
+
+/* Bảng xuống hàng riêng, chiếm toàn bộ hai cột của grid */
+.pf-grid > .pf-recent-card {
+    grid-column: 1 / -1;
+    min-width: 0;
+    width: 100%;
+}
+
+/* Dành thêm không gian cho 6 cột, giữ các phần khác không đổi */
+.pf:has(.pf-recent-card) .pf-main {
+    max-width: 1400px;
+}
+
+.pf-recent-card .pf-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: visible;
+}
+
+.pf-recent-card .pf-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.pf-recent-card .pf-table th,
+.pf-recent-card .pf-table td {
+    padding: 14px 10px;
+    text-align: left;
+    vertical-align: middle;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.pf-recent-card .pf-table th:nth-child(1) { width: 6%; }
+.pf-recent-card .pf-table th:nth-child(2) { width: 19%; }
+.pf-recent-card .pf-table th:nth-child(3) { width: 15%; }
+.pf-recent-card .pf-table th:nth-child(4) { width: 30%; }
+.pf-recent-card .pf-table th:nth-child(5) { width: 15%; }
+.pf-recent-card .pf-table th:nth-child(6) { width: 15%; }
+
+.pf-recent-card .pf-user-id {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.pf-recent-card .pf-table td.pf-num,
+.pf-recent-card .pf-table th.pf-num {
+    text-align: left;
+    white-space: normal;
+    font-weight: 600;
+}
+
+.pf-recent-card .pf-table tbody tr:hover {
+    background: #fff5f5;
+}
+
+
+
+/* Form tạo học phí nằm chính giữa */
+.pf-grid {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+}
+
+/* Căn giữa form, giới hạn chiều rộng */
+.pf-grid > .pf-card:first-child {
+    width: 100%;
+    max-width: 550px;
+    justify-self: center;
+}
+
+/* Bảng đã tạo gần đây chiếm toàn bộ chiều rộng */
+.pf-grid > .pf-recent-card {
+    width: 100%;
+    max-width: 100%;
+    grid-column: 1 / -1;
+    justify-self: stretch;
+}
+
+/* Mở rộng vùng nội dung để bảng dễ nhìn */
+.pf-main {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ============================================================
+   ĐIỆN THOẠI / MÀN HÌNH NHỎ
+   Đặt cuối file để ghi đè các rule ở trên
+   ============================================================ */
+@media (max-width: 768px) {
+    /* Thanh trên cùng: cho xuống dòng thay vì tràn */
+    .pf-topbar {
+        flex-wrap: wrap;
+        padding: 12px 16px;
+    }
+    .pf-topbar-right {
+        margin-left: auto;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .pf-main { padding: 16px 12px 32px; }
+    .pf-card { padding: 16px; }
+
+    /* Tiêu đề bảng + nút "Xoá danh sách" xuống dòng khi chật */
+    .pf-recent-card .pf-card-head { flex-wrap: wrap; }
+
+    /* Bảng: cuộn ngang thay vì ép 6 cột vào 375px rồi bẻ chữ */
+    .pf-recent-card { padding: 16px 12px; }
+    .pf-recent-card .pf-table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: 0 -12px;
+        padding: 0 12px;
+    }
+    .pf-recent-card .pf-table {
+        table-layout: auto;
+        min-width: 680px;
+    }
+    .pf-recent-card .pf-table th,
+    .pf-recent-card .pf-table td {
+        padding: 10px 8px;
+        font-size: 13px;
+        white-space: nowrap;
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+    /* Bỏ % độ rộng cột của bản desktop */
+    .pf-recent-card .pf-table th:nth-child(n) { width: auto; }
+
+    /* Cột tiêu đề và User ID vẫn được xuống dòng nhưng không bẻ giữa chữ */
+    .pf-recent-card .pf-table td:nth-child(2) {
+        white-space: normal;
+        min-width: 120px;
+    }
+    .pf-recent-card .pf-user-id {
+        font-size: 11px;
+        white-space: normal;
+        word-break: break-all;
+        min-width: 150px;
+    }
+
+    .pf-recent-card .pf-badge {
+        padding: 2px 8px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+}
